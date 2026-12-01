@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
 test('NearSpace contains only app choices; NearChat requires an account',async({page})=>{
- await page.goto('/');await expect(page.locator('.nearspace-app')).toHaveCount(2);
+ await page.goto('/');await expect(page.locator('.nearspace-app')).toHaveCount(3);
  await expect(page.getByText('Move anything.',{exact:true})).toHaveCount(0);
  await mkdir('.data/previews',{recursive:true});await page.screenshot({path:'.data/previews/nearspace-desktop.png',fullPage:true});
  await page.setViewportSize({width:320,height:740});await page.screenshot({path:'.data/previews/nearspace-mobile.png',fullPage:true});
